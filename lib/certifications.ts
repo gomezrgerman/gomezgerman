@@ -30,6 +30,14 @@ export const CERTIFICATIONS: readonly Certification[] = [
     badge: { src: '/img/certs/big-school.webp', alt: 'Logo de BIG school' },
   },
   {
+    title: 'Microsoft 365 Copilot and Agent Administration Fundamentals',
+    issuer: 'Microsoft',
+    verifyUrl: 'https://www.credly.com/badges/24a35848-9464-4aef-b9a3-335752ee1813/public_url',
+    skills: ['Microsoft 365 Copilot', 'Gestión de agentes', 'Protección de datos', 'Gobernanza de datos'],
+    appliedIn: [],
+    badge: { src: '/img/certs/ms365-copilot-agent-admin.webp', alt: 'Insignia Microsoft 365 Certified: Copilot and Agent Administration Fundamentals' },
+  },
+  {
     title: 'Especialista en TI: Python',
     issuer: 'Certiport · Pearson VUE',
     verifyUrl: 'https://www.credly.com/badges/e26b2531-7843-4afc-99e1-b598a31318e1/public_url',
