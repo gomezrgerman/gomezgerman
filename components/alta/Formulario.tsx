@@ -41,7 +41,7 @@ export default function Formulario({ token }: { token: string }) {
       .catch(() => setEstado('no-existe'))
   }, [token])
 
-  const modulos = form?.modulos ?? ['base']
+  const modulos = useMemo<api.Formulario['modulos']>(() => form?.modulos ?? ['base'], [form])
   const secciones = useMemo(() => seccionesDe(modulos), [modulos])
   const avance = calcularProgreso(modulos, r, archivos)
 

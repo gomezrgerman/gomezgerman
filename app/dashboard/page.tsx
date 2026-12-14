@@ -33,7 +33,6 @@ export default function DashboardPage() {
   const [submissions, setSubmissions] = useState<Submission[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [sendingOnboarding, setSendingOnboarding] = useState<string | null>(null)
   const [activeTab, setActiveTab]     = useState<'leads' | 'proposal'>('leads')
   const [proposalClient, setProposalClient] = useState('')
   const [proposalIntro, setProposalIntro]   = useState('')
@@ -102,29 +101,6 @@ export default function DashboardPage() {
       setSubmissions(prev => prev.map(s => s.id === id ? { ...s, deal_amount: amount } : s))
     } catch (e) {
       console.error('Failed to update deal amount:', e)
-    }
-  }
-
-  const sendOnboardingLink = async (id: string) => {
-    setSendingOnboarding(id)
-    const submission = submissions.find((s) => s.id === id)
-    if (!submission) return
-
-    const email = submission.data.email as string
-    const nombre = submission.data.nombre as string
-
-    try {
-      const res = guard(await fetch('/api/send-onboarding', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, nombre }),
-      }))
-      if (!res.ok) throw new Error(`Status ${res.status}`)
-      await updateStatus(id, 'onboarding_sent')
-    } catch (e) {
-      console.error('Failed to send onboarding:', e)
-    } finally {
-      setSendingOnboarding(null)
     }
   }
 
@@ -399,15 +375,6 @@ export default function DashboardPage() {
                             style={{ borderColor: 'var(--color-border)', color: 'var(--color-cream-dim)' }}
                           >
                             Marcar como contactado
-                          </button>
-                        )}
-                        {(selected.lead_status === 'new' || selected.lead_status === 'contacted') && (
-                          <button
-                            onClick={() => sendOnboardingLink(selected.id)}
-                            disabled={sendingOnboarding === selected.id}
-                            className="px-4 py-2 font-cabinet text-sm bg-green text-cream transition-opacity disabled:opacity-50"
-                          >
-                            {sendingOnboarding === selected.id ? 'Enviando...' : 'Enviar enlace onboarding'}
                           </button>
                         )}
                         {selected.lead_status === 'onboarding_sent' && (

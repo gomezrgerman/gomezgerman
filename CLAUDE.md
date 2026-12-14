@@ -316,4 +316,5 @@ Estructura:
 ## Dónde lo dejamos (14 dic 2026)
 
 - Hecho: formulario de alta para clientes en `/alta/[enlace]` (`components/alta/Formulario.tsx`, preguntas en `lib/alta/preguntas.ts`, conexión en `lib/alta/api.ts`). Guarda en el CRM (volta-crm), sube fotos reducidas a su carpeta y admite notas de voz. `npm test` 7/7, build OK, probado en móvil simulado con un CRM falso.
-- Pendiente: poner en Vercel `NEXT_PUBLIC_CRM_SUPABASE_URL` y `NEXT_PUBLIC_CRM_SUPABASE_KEY` (lo hace Germán), aplicar la migración del CRM y publicar. Decidir si se retira el `/onboarding` viejo (y sus rutas `api/onboarding`, `api/send-onboarding`).
+- Hecho: retirado el `/onboarding` viejo (redirige a la portada) y su botón del `/dashboard`. Micrófono permitido solo en `/alta` (cabecera en `next.config.mjs`).
+- Pendiente: poner en Vercel `NEXT_PUBLIC_CRM_SUPABASE_URL` y `NEXT_PUBLIC_CRM_SUPABASE_KEY` (lo hace Germán), aplicar la migración del CRM y publicar. Lista para Germán en `volta-crm/docs/2026-12-14-formulario-alta-pendiente.md`.
