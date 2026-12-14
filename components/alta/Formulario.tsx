@@ -342,11 +342,11 @@ function Subida({ campoId, categoria, acepta, comprimir, noHay, marcadoNoHay, to
   const pedidas = useRef(false)
   useEffect(() => {
     if (pedidas.current) return
-    const rutas = lista.filter((a) => a.tipo?.startsWith('image/')).map((a) => a.ruta)
+    const rutas = lista.filter((a) => a.tipo?.startsWith('image/') && !vistas[a.ruta]).map((a) => a.ruta)
     if (!rutas.length) return
     pedidas.current = true
-    api.miniaturas(rutas).then((m) => setVistas((v) => ({ ...m, ...v })))
-  }, [lista])
+    api.miniaturas(rutas).then((m) => setVistas((v) => ({ ...m, ...v }))).catch(() => undefined)
+  }, [lista, vistas])
 
   const elegir = async (ficheros: FileList | null) => {
     if (!ficheros?.length) return

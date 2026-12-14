@@ -79,8 +79,9 @@ export async function miniaturas(rutas: string[]): Promise<Record<string, string
     body: JSON.stringify({ expiresIn: 3600, paths: rutas }),
   })
   if (!r.ok) return {}
-  const lista = (await r.json()) as { path: string | null; signedURL: string | null }[]
+  const lista = (await r.json().catch(() => null)) as { path: string | null; signedURL: string | null }[] | null
   const salida: Record<string, string> = {}
+  if (!Array.isArray(lista)) return salida
   for (const x of lista) if (x.path && x.signedURL) salida[x.path] = `${BASE}/storage/v1${x.signedURL}`
   return salida
 }
