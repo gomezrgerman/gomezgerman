@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Contacto', href: '/contacto' },
 ]
 
-const HIDE_HEADER_ROUTES = ['/onboarding', '/dashboard']
+const HIDE_HEADER_ROUTES = ['/onboarding', '/dashboard', '/alta']
 
 export default function Header() {
   const [visible, setVisible] = useState(true)
