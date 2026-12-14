@@ -5,7 +5,9 @@
  */
 import type { Archivo, DatosIniciales, LineaResumen, Modulo, Respuestas } from './preguntas'
 
-const BASE = process.env.NEXT_PUBLIC_CRM_SUPABASE_URL ?? ''
+// Acepta la URL del proyecto tal cual o la "API URL" que enseña Supabase (acabada en /rest/v1).
+export const limpiarUrl = (u: string) => u.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '')
+const BASE = limpiarUrl(process.env.NEXT_PUBLIC_CRM_SUPABASE_URL ?? '')
 const CLAVE = process.env.NEXT_PUBLIC_CRM_SUPABASE_KEY ?? ''
 const CARPETA = 'formularios'
 
