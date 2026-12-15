@@ -14,12 +14,12 @@ const TILES = [
   { src: '/img/esclitec-hero.png', alt: 'Web de Esclitec' },
   { src: '/img/nutri-dashboard.png', alt: 'Panel de NutriFlow' },
   { src: '/img/bensburger-hero.png', alt: "Web de Ben's Burger" },
-  { src: '/img/dbonita-admin.png', alt: 'Panel de D Bonita' },
+  { src: '/img/dbonita-panel-citas.webp', alt: 'Panel de D Bonita' },
   { src: '/img/elefitness-hero.jpg', alt: 'Web de Elefitness' },
   { src: '/img/pwa-g2fit1.png', alt: 'PWA de G2Fit' },
   { src: '/img/bensburger-carta.png', alt: "Carta digital de Ben's Burger" },
   { src: '/img/nutri-dieta-editor.png', alt: 'Editor de dietas de NutriFlow' },
-  { src: '/img/reservas-dbonita.png', alt: 'Reservas de D Bonita' },
+  { src: '/img/dbonita-reserva-sugerencia.webp', alt: 'Reservas de D Bonita' },
 ] as const
 
 export default function ZoomShowcase() {

@@ -172,12 +172,12 @@ function buildDBOnitaSummary(accent: string): Record<string, { hook: string; sup
 
   return {
     context: {
-      hook: 'Centro de estética en Dénia. 500 clientas, 5 años, agenda de papel.',
+      hook: 'Centro de estética en Dénia. 200 clientas, 15 años, agenda por WhatsApp.',
       support: (
         <div className="font-cabinet">
           {rule}
-          <p style={sup}>Especializado en uñas, pestañas y tratamientos faciales.</p>
-          <p style={gap}>Todo gestionado por teléfono<br />y bloc de notas.</p>
+          <p style={sup}>Uñas, pestañas y cejas, faciales y corporales.<br />5.0 en Google.</p>
+          <p style={gap}>Todo gestionado por teléfono<br />y WhatsApp.</p>
         </div>
       ),
     },
@@ -186,18 +186,18 @@ function buildDBOnitaSummary(accent: string): Record<string, { hook: string; sup
       support: (
         <div className="font-cabinet">
           {rule}
-          <p style={sup}>Sin disponibilidad visible online.<br />Sin confirmaciones automáticas.<br />Sin señal de reserva.</p>
+          <p style={sup}>Sin precios ni huecos visibles en internet.<br />Sin confirmaciones ni recordatorios.<br />Sin señal contra las ausencias.</p>
           <p style={gap}>La agenda consumía horas de cada jornada.</p>
         </div>
       ),
     },
     solution: {
-      hook: 'Reservas online con señal de pago. La agenda se gestiona sola.',
+      hook: 'Reserva online con señal y un panel en el móvil.',
       support: (
         <div className="font-cabinet">
           {rule}
-          <p style={sup}>La clienta elige servicio, fecha y profesional.<br />Paga una señal para confirmar.<br />Confirmación y recordatorio automáticos.</p>
-          <p style={gap}>PWA como CRM en el móvil de la propietaria.</p>
+          <p style={sup}>La clienta combina tratamientos, elige hueco<br />y paga una señal con tarjeta.<br />Confirmación, recordatorio y cancelación por email.</p>
+          <p style={gap}>Panel instalable con agenda, clientas y cobros.</p>
         </div>
       ),
     },
@@ -206,8 +206,8 @@ function buildDBOnitaSummary(accent: string): Record<string, { hook: string; sup
       support: (
         <div className="font-cabinet">
           {rule}
-          <p style={sup}>Las cancelaciones bajan porque hay señal en juego.</p>
-          <p style={gap}>Menos llamadas perdidas. Menos no-shows.<br />Más tiempo real con clientas.</p>
+          <p style={sup}>Las ausencias tienen coste porque hay señal en juego.</p>
+          <p style={gap}>Web en español e inglés, visible en Google.<br />Todo el negocio, en el móvil de las dueñas.</p>
         </div>
       ),
     },
@@ -490,30 +490,30 @@ function buildDBonitaPages(accent: string): SplitPage[] {
             Web pública
           </p>
           <div style={{ width: 'clamp(280px, 30vw, 420px)', borderRadius: 26, overflow: 'hidden', backgroundColor: '#000', border: '5px solid #1c1c1e', boxShadow: '0 32px 64px rgba(0,0,0,0.6)' }}>
-            <LazyVideo src="/img/d-bonita-demo.mp4" poster="/img/hero-dbonita.png" label="Demo en vídeo" style={{ width: '100%', display: 'block' }} />
+            <LazyVideo src="/img/dbonita-reel.mp4" poster="/img/dbonita-reel-poster.webp" label="Reserva desde el móvil en vídeo" style={{ width: '100%', display: 'block' }} />
           </div>
         </div>
       ),
       rightBg: '#2a1818',
-      right: <TextPanel num="01" label="La web" heading="Presencia online que convierte" body="Web con identidad visual propia, presentación de servicios, galería y botón directo a reservas. Quien busca centro de estética en Dénia, las encuentra." accent={accent} />,
+      right: <TextPanel num="01" label="La web" heading="Presencia online que convierte" body="Web propia en español e inglés, con vídeo de portada, catálogo de tratamientos con precios, galería de trabajos reales y un asistente que responde las preguntas frecuentes. SEO local y datos estructurados para que quien busca un centro de estética en Dénia las encuentre." accent={accent} />,
     },
     {
       leftBg: '#2a1818',
-      left: <TextPanel num="02" label="Reservas" heading="Reservas online con señal de pago" body="La clienta elige servicio, fecha, hora y profesional. Paga una señal para confirmar la cita. Recibe confirmación al instante y recordatorio antes de la cita. Sin llamadas, sin WhatsApp." accent={accent} />,
+      left: <TextPanel num="02" label="Reservas" heading="Reserva en cuatro pasos, con señal" body="La clienta combina tratamientos, ve solo los huecos libres, deja sus datos y paga una señal con tarjeta. La web le sugiere el complemento que encaja con lo que ha elegido. Confirmación por email al momento, recordatorio el día antes y cancelación gratis hasta 24 h antes." accent={accent} />,
       rightBg: '#1f1212',
-      right: <PwaPanel src="/img/reservas-dbonita.png" alt="Reservas D Bonita" />,
+      right: <PwaPanel src="/img/dbonita-reserva-sugerencia.webp" alt="Reserva de D Bonita con sugerencia de tratamiento" />,
     },
     {
       leftBg: '#1f1212',
-      left: <PwaPanel src="/img/dbonita-admin.png" alt="Panel de gestión" />,
+      left: <PwaPanel src="/img/dbonita-panel-citas.webp" alt="Panel de citas de D Bonita con datos de ejemplo" />,
       rightBg: '#2a1818',
-      right: <TextPanel num="03" label="Gestión" heading="Panel de control desde el móvil" body="La propietaria ve su agenda, historial de clientas y pagos desde el móvil como si fuera una app nativa. Confirmaciones y recordatorios automáticos con n8n." accent={accent} />,
+      right: <TextPanel num="03" label="Agenda" heading="La agenda y los cobros, de un vistazo" body="Las citas de cada día con lo que ya se ha cobrado en señales y lo que falta por cobrar en el centro. Confirmar, completar, editar o añadir a mano las citas que llegan por teléfono, con aviso si se pisan dos a la vez." accent={accent} />,
     },
     {
       leftBg: '#2a1818',
-      left: <TextPanel num="04" label="CRM" heading="CRM en el bolsillo" body="Historial completo de cada clienta, seguimiento post-visita automatizado y gestión de fidelización. Todo desde la PWA instalable. Menos no-shows, más tiempo real con clientas." accent={accent} />,
+      left: <TextPanel num="04" label="Clientas" heading="Un panel que se instala como una app" body="Historial de citas de cada clienta, buscador por nombre o teléfono y bloqueos de horario para vacaciones o días libres. Se instala en el móvil de las dueñas y funciona como una app más." accent={accent} />,
       rightBg: '#1f1212',
-      right: <PwaPanel src="/img/dbonita-admin1.png" alt="CRM de clientas" />,
+      right: <PwaPanel src="/img/dbonita-panel-clientas.webp" alt="Ficha de clientas en el panel de D Bonita con datos de ejemplo" />,
     },
   ]
 }

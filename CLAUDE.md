@@ -171,12 +171,14 @@ npm install @types/gsap
 
 ### Proyecto 3 — Salón de Belleza (D Bonita)
 - **Slug:** `/work/d-bonita`
-- **Nombre:** `D Bonita — Web + Reservas + CRM`
-- **Descripción corta:** Web completa para salón de uñas y belleza con sistema de reservas online, pagos integrados y PWA que funciona como CRM de clientes para la propietaria.
-- **Stack tags:** Next.js, Calendly, Stripe, n8n, PWA, Supabase
+- **Nombre:** `D Bonita — Web + Reservas + Panel`
+- **En vivo:** https://www.dbonita.es (lanzada en dic 2026). Código en `clientes/dbonita/dbonita-github`.
+- **Descripción corta:** Web con reserva online y pago de señal para un centro de estética en Dénia, y panel instalable en el móvil para las dueñas.
+- **Stack tags:** Next.js, Supabase, Stripe, Resend, PWA, Vercel (ya no usa Calendly ni n8n)
 - **Descripción larga:**  
-  Salón de belleza gestionado desde WhatsApp y agenda de papel. Construimos: (1) web con identidad visual propia y presentación de servicios, (2) sistema de reservas online con Calendly integrado, (3) pagos desde la propia web, (4) PWA instalable que actúa como CRM — la propietaria ve su agenda, historial de clientes y pagos desde el móvil como si fuera una app nativa. Automatizaciones n8n para recordatorios de cita y seguimiento post-visita.
-- **Métricas / impacto:** reservas 24/7 sin intervención manual, CRM en el bolsillo
+  Centro de estética en Dénia (Diana y Valeria, 200+ clientas, 15+ años, 5.0 en Google) con la agenda por teléfono y WhatsApp. Web propia ES/EN con vídeo de portada; reserva en 4 pasos (tratamientos combinables, huecos libres, datos, señal con tarjeta en Stripe) con sugerencia de complemento; emails con Resend (confirmación, recordatorio el día antes por cron de Vercel, cancelación gratis hasta 24 h antes); panel PWA para las dueñas con citas y cobros del día, citas a mano, clientas con historial, bloqueos y aviso de capacidad.
+- **Métricas / impacto:** reservas 24/7 con señal, 35 tratamientos reservables, 5.0 en Google
+- **Capturas:** las del panel salen del modo demo de Bonita (`DEMO_SIN_SUPABASE=true`, datos inventados), nunca del panel real con datos de clientas.
 - **Color acento de proyecto:** terracota / rosa suave (identidad D Bonita)
 
 ---

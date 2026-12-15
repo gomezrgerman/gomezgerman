@@ -24,9 +24,10 @@ const PREVIEWS: Record<string, PreviewSet> = {
     b:    '/img/nutri-progreso-mobile.png',
   },
   'd-bonita': {
-    main: '/img/hero-dbonita.png',
-    a:    '/img/dbonita-admin.png',
-    b:    '/img/reservas-dbonita.png',
+    main: '/img/dbonita-web.webp',
+    a:    '/img/dbonita-panel-citas.webp',
+    b:    '/img/dbonita-reserva-calendario.webp',
+    liveUrl: 'https://www.dbonita.es',
   },
   'bensburger': {
     main:    '/img/bensburger-hero.png',
