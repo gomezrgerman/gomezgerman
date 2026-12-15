@@ -8,6 +8,13 @@ El tono es: **serio pero no aburrido. Técnico pero humano. Diferencial sin ser 
 
 ---
 
+## Publicación
+
+- URL: https://www.german-gomez.es
+- Se publica solo en Vercel al hacer push a `main` (repo GitHub `gomezrgerman/gomezgerman`).
+
+---
+
 ## Referencia visual principal
 
 **https://flayks.com** — replicar la energía general:
