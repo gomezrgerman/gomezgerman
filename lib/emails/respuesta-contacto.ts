@@ -2,12 +2,23 @@
  * Correo automático a quien rellena el formulario de contacto, con el estilo del portfolio:
  * fondo negro, crema y verde, Anybody para el título y Cabinet Grotesk para el texto.
  *
- * Gmail no carga fuentes propias: el título "Recibido." va como imagen (se ve igual en todos
- * los correos) y el texto cae a Helvetica/Arial donde Cabinet Grotesk no se pueda cargar.
+ * Gmail no carga fuentes propias: el título "Recibido." va como imagen incrustada en el correo
+ * (se ve igual en todos y sin "mostrar imágenes") y el texto cae a Helvetica/Arial donde
+ * Cabinet Grotesk no se pueda cargar.
  * Sin SVG ni CSS moderno: tablas y estilos en línea, que es lo que entienden todos los clientes.
  */
+import { RECIBIDO_PNG_BASE64 } from './recibido-imagen'
 
 const SITIO = 'https://www.german-gomez.es'
+
+/** Adjunto en línea para nodemailer: el <img src="cid:recibido"> del correo apunta a él. */
+export const ADJUNTO_RECIBIDO = {
+  filename: 'recibido.png',
+  content: RECIBIDO_PNG_BASE64,
+  encoding: 'base64' as const,
+  cid: 'recibido',
+  contentType: 'image/png',
+}
 
 const C = {
   fondo: '#0a0a0a',
@@ -75,7 +86,7 @@ export function respuestaContactoHtml({ nombre }: { nombre: string }): string {
           <tr>
             <td class="caja" style="background-color:${C.tarjeta};border:1px solid ${C.borde};border-radius:6px;padding:48px 44px 40px">
               <p style="margin:0 0 22px;font-family:${TEXTO};font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:${C.verde}">Mensaje recibido</p>
-              <img src="${SITIO}/img/email/recibido.png" width="470" alt="Recibido." style="display:block;width:100%;max-width:470px;height:auto;border:0;margin:0 0 18px;font-family:${TITULO};font-size:56px;font-weight:800;color:${C.crema}">
+              <img src="cid:recibido" width="470" alt="Recibido." style="display:block;width:100%;max-width:470px;height:auto;border:0;margin:0 0 18px;font-family:${TITULO};font-size:56px;font-weight:800;color:${C.crema}">
               <p style="margin:0 0 28px;font-family:${TEXTO};font-size:22px;font-weight:700;letter-spacing:-0.01em;color:${C.verde}">Hola, ${hola}.</p>
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="width:48px;height:2px;background-color:${C.verdeOscuro};font-size:0;line-height:0">&nbsp;</td></tr></table>
               ${parrafo('Ya he leído lo que necesitas. Ahora toca la parte importante: ver si realmente merece la pena hacerlo y cómo hacerlo bien.')}

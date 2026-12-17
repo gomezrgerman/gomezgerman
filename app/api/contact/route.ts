@@ -3,7 +3,7 @@ import nodemailer from 'nodemailer'
 import { checkRateLimit, clientIp } from '@/lib/rate-limit'
 import { submissionsUrl, supabaseConfigured, supabaseHeaders } from '@/lib/supabase-rest'
 import { enviarAlCrm } from '@/lib/crm-contacto'
-import { respuestaContactoHtml } from '@/lib/emails/respuesta-contacto'
+import { respuestaContactoHtml, ADJUNTO_RECIBIDO } from '@/lib/emails/respuesta-contacto'
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST ?? 'smtp.hostinger.com',
@@ -96,6 +96,7 @@ export async function POST(req: NextRequest) {
         to: email,
         subject: `Recibido, ${safeNombre} — te respondo pronto`,
         html: respuestaContactoHtml({ nombre }),
+        attachments: [ADJUNTO_RECIBIDO],
       }),
     ])
 
