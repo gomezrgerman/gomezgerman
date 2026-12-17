@@ -322,8 +322,9 @@ Estructura:
 
 ---
 
-## Dónde lo dejamos (14 dic 2026)
+## Dónde lo dejamos (17 dic 2026)
 
-- Hecho: formulario de alta para clientes en `/alta/[enlace]`, versión corta aprobada por Germán el 14-12: una pregunta por pantalla (ficha de datos para confirmar, negocio con nota de voz, precios, logo, fotos por bloques, estilo, + 1 pantalla por bloque web/reservas/app, algo más). Preguntas en `lib/alta/preguntas.ts`, pantalla en `components/alta/Formulario.tsx`, conexión en `lib/alta/api.ts`. `npm test` 8/8, build OK, probado en móvil simulado con un CRM falso.
-- Hecho: retirado el `/onboarding` viejo (redirige a la portada) y su botón del `/dashboard`. Micrófono permitido solo en `/alta` (cabecera en `next.config.mjs`).
-- Pendiente: poner en Vercel `NEXT_PUBLIC_CRM_SUPABASE_URL` y `NEXT_PUBLIC_CRM_SUPABASE_KEY` (lo hace Germán), aplicar la migración del CRM y publicar. Lista para Germán en `volta-crm/docs/2026-12-14-formulario-alta-pendiente.md`.
+- Hecho: D Bonita al día (capturas de la web en vivo y del panel en modo demo, reel, tecnologías y cifras reales, enlace a dbonita.es). Publicado.
+- Hecho: el formulario de contacto, además del email y de guardarse en `/dashboard`, crea el lead en el CRM (`lib/crm-contacto.ts`, función `portfolio_contacto` del CRM, contraseña `CRM_PORTFOLIO_CLAVE` en Vercel). Probado en producción y prueba borrada.
+- Formulario de alta para clientes (`/alta/[enlace]`): publicado y probado por Germán el 14-12.
+- Pendiente: nada abierto. `tsconfig.json` tiene un cambio sin guardar que no es de esta sesión.
