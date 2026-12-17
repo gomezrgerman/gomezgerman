@@ -327,4 +327,5 @@ Estructura:
 - Hecho: D Bonita al día (capturas de la web en vivo y del panel en modo demo, reel, tecnologías y cifras reales, enlace a dbonita.es). Publicado.
 - Hecho: el formulario de contacto, además del email y de guardarse en `/dashboard`, crea el lead en el CRM (`lib/crm-contacto.ts`, función `portfolio_contacto` del CRM, contraseña `CRM_PORTFOLIO_CLAVE` en Vercel). Probado en producción y prueba borrada.
 - Formulario de alta para clientes (`/alta/[enlace]`): publicado y probado por Germán el 14-12.
-- Pendiente: nada abierto. `tsconfig.json` tiene un cambio sin guardar que no es de esta sesión.
+- Hecho: nuevo correo de respuesta al formulario con el estilo del portfolio (`lib/emails/respuesta-contacto.ts`; título "Recibido." como imagen incrustada, `lib/emails/recibido-imagen.ts`). Germán dio el visto bueno al diseño. Guardado en git, sin publicar.
+- Pendiente: publicarlo (push a main) cuando Germán lo diga y probar el formulario en producción. El aviso que le llega a Germán sigue con el estilo antiguo. `tsconfig.json` tiene un cambio sin guardar que no es de esta sesión.
