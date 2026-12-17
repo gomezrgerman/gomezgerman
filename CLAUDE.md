@@ -328,4 +328,4 @@ Estructura:
 - Hecho: el formulario de contacto, además del email y de guardarse en `/dashboard`, crea el lead en el CRM (`lib/crm-contacto.ts`, función `portfolio_contacto` del CRM, contraseña `CRM_PORTFOLIO_CLAVE` en Vercel). Probado en producción y prueba borrada.
 - Formulario de alta para clientes (`/alta/[enlace]`): publicado y probado por Germán el 14-12.
 - Hecho: nuevo correo de respuesta al formulario con el estilo del portfolio (`lib/emails/respuesta-contacto.ts`; título "Recibido." como imagen incrustada, `lib/emails/recibido-imagen.ts`). Publicado y probado desde german-gomez.es (lead de prueba borrado del CRM).
-- Pendiente: que Germán confirme cómo se ve en su buzón. El aviso que le llega a Germán sigue con el estilo antiguo. `tsconfig.json` tiene un cambio sin guardar que no es de esta sesión.
+- Germán ha revisado el correo en su buzón y está bien. Pendiente opcional: el aviso que le llega a Germán sigue con el estilo antiguo. `tsconfig.json` tiene un cambio sin guardar que no es de esta sesión.
