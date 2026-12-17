@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 import { checkRateLimit, clientIp } from '@/lib/rate-limit'
 import { submissionsUrl, supabaseConfigured, supabaseHeaders } from '@/lib/supabase-rest'
+import { enviarAlCrm } from '@/lib/crm-contacto'
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST ?? 'smtp.hostinger.com',
@@ -69,9 +70,14 @@ export async function POST(req: NextRequest) {
       timing: timing?.trim() || '',
     }
 
-    await saveToSupabase(submissionData).catch(err => {
-      console.error('Supabase save failed:', err)
-    })
+    await Promise.all([
+      saveToSupabase(submissionData).catch(err => {
+        console.error('Supabase save failed:', err)
+      }),
+      enviarAlCrm(submissionData).catch(err => {
+        console.error('CRM save failed:', err)
+      }),
+    ])
 
     const safeNombre = sanitizeHeader(nombre)
     const safeNegocio = negocio?.trim() ? sanitizeHeader(negocio) : ''
