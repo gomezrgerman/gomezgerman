@@ -36,3 +36,7 @@ yarn-debug.log*
 yarn-error.log*
 
 .vercel
+
+# Skills instaladas (se recuperan con skills-lock.json) e informes generados
+/.agents/
+/.unlighthouse/
